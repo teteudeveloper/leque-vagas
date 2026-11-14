@@ -1,297 +1,260 @@
 # Leque de Vagas
 
-> Vagas de tecnologia acolhedoras para pessoas em transição de carreira.
+Plataforma web acadêmica para descoberta de oportunidades em tecnologia, com foco em pessoas em transição de carreira e no início da jornada profissional.
 
-![Next.js](https://img.shields.io/badge/Next.js-16.3-black?logo=next.js)
-![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?logo=prisma)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+O projeto apresenta vagas com informações objetivas sobre área, senioridade, localidade e abertura para iniciantes. A candidatura acontece diretamente na página da vaga, sem exigir a criação de uma conta.
 
-O **Leque de Vagas** reúne oportunidades de tecnologia que aceitam pessoas iniciantes ou em transição de carreira. No site é possível navegar pelas vagas, conhecer as empresas, publicar novas oportunidades e se candidatar em poucos passos.
+## Visão geral
 
-O projeto foi construído ao longo da disciplina de desenvolvimento web com Next.js. Cada aula acrescentou uma camada: rotas, componentes, busca de dados com cache, formulários com Server Actions e banco de dados.
+O Leque de Vagas foi desenvolvido como entrega prática da disciplina de desenvolvimento web e acompanha os conceitos trabalhados no curso de Introdução ao Next.js. A aplicação separa apresentação, regras de negócio, validação e comunicação com dados remotos.
 
----
+O frontend consome exclusivamente a API disponibilizada pelo curso:
 
-## Sumário
+```text
+https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-vagas
+```
 
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Arquitetura](#arquitetura)
-- [Como executar localmente](#como-executar-localmente)
-- [Variáveis de ambiente](#variáveis-de-ambiente)
-- [Scripts](#scripts)
-- [Deploy na Vercel](#deploy-na-vercel)
-- [Rotas](#rotas)
-- [Diário das aulas](#diário-das-aulas)
-- [Equipe](#equipe)
-
----
+Não existe banco de dados, Prisma, Docker ou API local neste repositório. Toda leitura e mutação de dados passa pela camada `lib/api.ts`.
 
 ## Funcionalidades
 
-- **Página inicial** com os números da plataforma calculados a partir dos dados reais, vagas em destaque, explicação do processo e chamada para empresas.
-- **Lista de vagas** com contador de oportunidades e destaque para as que aceitam iniciantes.
-- **Detalhe da vaga** com descrição estruturada (parágrafos, subtítulos e listas), etiquetas, card "Sobre a empresa", vagas parecidas, botão de copiar link e número de candidaturas.
-- **Candidatura** com nome, e-mail e habilidades. A validação mostra mensagens em português, campo a campo, e cada e-mail só pode se candidatar uma vez à mesma vaga.
-- **Publicação de vagas** por formulário, com guia de boas práticas, validação e redirecionamento para a vaga criada.
-- **Arquivamento** de vagas publicadas pelo site. O registro é preservado, mas a vaga sai das listagens.
-- **Perfil da empresa** com descrição, site e vagas abertas, além de um formulário de edição.
-- **API pública** em JSON (`/api/vagas` e `/api/empresas/:slug`).
-- **SEO**: títulos por página, descrições, Open Graph, `sitemap.xml` e `robots.txt`.
-- **Acessibilidade**: link para pular ao conteúdo, foco visível, `aria-invalid` e `aria-describedby` nos campos com erro, e mensagens anunciadas a leitores de tela.
-- **Resiliência**: se o GitHub falhar, o site usa a cópia dos JSON que vai junto com o deploy. Se o banco estiver indisponível, as listagens seguem com o catálogo e os formulários avisam que não foi possível salvar, sem apagar o que foi digitado.
+- Página inicial com apresentação da proposta e vagas em destaque.
+- Catálogo de vagas atualizado pela API do curso.
+- Busca por cargo, empresa, área ou localidade.
+- Filtros por área, senioridade, formato de trabalho e abertura para iniciantes.
+- Página de detalhes de cada vaga.
+- Exibição de requisitos, descrição, empresa e vagas relacionadas.
+- Candidatura sem cadastro, com validação dos dados enviados.
+- Contagem de candidaturas registrada pela API.
+- Perfil público das empresas.
+- Edição dos dados de uma empresa.
+- Publicação de novas vagas.
+- Arquivamento de vagas publicadas pelo site.
+- Páginas institucionais de apresentação, termos e privacidade.
+- Estados de carregamento, erro, sucesso e conteúdo vazio.
+- Layout responsivo para dispositivos móveis, tablets e desktops.
+- Acessibilidade com foco visível, navegação por teclado, labels, `aria-live` e link para pular ao conteúdo.
 
 ## Tecnologias
 
-| Camada     | Ferramenta                                                        |
-| ---------- | ----------------------------------------------------------------- |
-| Framework  | [Next.js 16](https://nextjs.org) (App Router, Turbopack)          |
-| Interface  | React 19, Tailwind CSS 4, componentes no padrão shadcn/ui, Lucide |
-| Linguagem  | TypeScript (modo `strict`)                                        |
-| Validação  | Zod 4                                                             |
-| Banco      | PostgreSQL + Prisma ORM                                           |
-| Qualidade  | ESLint (`eslint-config-next`), Prettier                           |
-| Hospedagem | Vercel                                                            |
+- [Next.js 16](https://nextjs.org/) com App Router.
+- [React 19](https://react.dev/).
+- TypeScript em modo strict.
+- [Tailwind CSS 4](https://tailwindcss.com/).
+- Componentes no padrão [shadcn/ui](https://ui.shadcn.com/).
+- Lucide React para ícones.
+- Zod para validação de dados.
+- Server Components por padrão.
+- Server Actions para operações de formulário.
+- ESLint e Prettier para qualidade e padronização.
 
-## Arquitetura
+## Requisitos
 
-```
-leque-vagas/
-├── app/                          # Rotas (App Router)
-│   ├── (institucional)/          # Grupo de rotas: /termos e /privacidade
-│   ├── api/                      # Route Handlers: /api/vagas, /api/empresas/[slug]
-│   ├── empresas/[slug]/          # Perfil da empresa
-│   │   └── editar/               # Formulário + Server Action de edição
-│   ├── vagas/
-│   │   ├── [id]/                 # Detalhe, candidatura, error, not-found
-│   │   ├── nova/                 # Formulário + Server Action de publicação
-│   │   └── acoes.ts              # Server Action de arquivar
-│   ├── sobre/                    # Página sobre o projeto e a equipe
-│   ├── layout.tsx                # Layout raiz: cabeçalho, rodapé, metadados
-│   ├── error.tsx · not-found.tsx # Telas de erro e 404 gerais
-│   └── sitemap.ts · robots.ts    # SEO
-├── components/
-│   ├── ui/                       # Primitivos visuais (button, input, select, card…)
-│   ├── formularios/              # Campo, BotaoDeEnviar, AvisoDoFormulario, useFormulario
-│   ├── compartilhados/           # Peças reutilizadas entre páginas
-│   ├── layout/                   # Cabeçalho, menu e rodapé
-│   ├── inicio/                   # Seções da página inicial (números, destaques)
-│   └── vagas/                    # Componentes do domínio de vagas
-├── lib/
-│   ├── api.ts                    # Fachada única de acesso a dados
-│   ├── dados/catalogo.ts         # Leitura dos JSON (fetch + cache)
-│   ├── dados/banco.ts            # Prisma com leitura resiliente
-│   ├── esquemas.ts               # Esquemas Zod dos formulários
-│   ├── constantes.ts             # Áreas, senioridades, habilidades, menu, equipe
-│   ├── conteudo.ts               # Textos institucionais compartilhados (passos, compromissos)
-│   └── tipos.ts · formulario.ts · acoes.ts · site.ts · texto.ts · utils.ts
-├── prisma/                       # schema.prisma e migrations
-├── dados/                        # vagas.json e empresas.json (catálogo)
-├── scripts/migrar.mjs            # Aplica migrations no build da Vercel
-└── docker-compose.yml            # PostgreSQL para desenvolvimento
-```
+- Node.js `20.9` ou superior.
+- npm `10` ou superior recomendado.
+- Acesso à internet para consultar a API remota do curso.
 
-### Princípios
-
-- **Uma porta de entrada para os dados.** Páginas e Server Actions só conversam com `lib/api.ts`. Nenhuma delas sabe se a vaga veio do JSON ou do banco. Veja as decisões em [`DADOS.md`](./DADOS.md).
-- **Server Components por padrão.** Só descem para o navegador os componentes que precisam dele: menu ativo, botões de voltar e copiar, e formulários.
-- **Componentes por domínio.** `ui/` não conhece regra de negócio, `vagas/` conhece, e as páginas apenas compõem.
-- **Validação no servidor.** Toda Server Action valida com Zod e devolve um `Estado` padronizado (`ok`, `erros`, `valores`, `mensagem`) consumido pelo hook `useFormulario`.
-
-## Como executar localmente
-
-### Pré-requisitos
-
-- Node.js 20.9 ou superior
-- Docker, para o PostgreSQL local, ou qualquer PostgreSQL acessível
-
-### Passo a passo
+Verifique as versões instaladas:
 
 ```bash
-# 1. Instale as dependências (o Prisma Client é gerado automaticamente)
+node --version
+npm --version
+```
+
+## Instalação
+
+Clone o repositório e entre na pasta do projeto:
+
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd leque-vagas
+```
+
+Instale as dependências:
+
+```bash
 npm install
+```
 
-# 2. Crie o arquivo de ambiente
-cp .env.example .env
+Inicie o ambiente de desenvolvimento:
 
-# 3. Suba o PostgreSQL local (porta 5434)
-npm run db:up
-
-# 4. Crie as tabelas
-npm run db:migrate
-
-# 5. Rode o projeto
+```bash
 npm run dev
 ```
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
-> Sem banco configurado, o site continua funcionando em modo leitura com as vagas do catálogo.
-
-## Variáveis de ambiente
-
-| Variável                | Obrigatória | Descrição                                                                                                   |
-| ----------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`          | Para gravar | String de conexão do PostgreSQL usada pelo Prisma.                                                          |
-| `DATABASE_URL_UNPOOLED` | Não         | Conexão direta (sem pooler) usada só pelas migrations no deploy. A integração do Neon a cria sozinha.       |
-| `DADOS_URL`             | Não         | Endereço base dos JSON do catálogo. Padrão: pasta `dados/` da branch `homolog` no GitHub.                   |
-| `NEXT_PUBLIC_SITE_URL`  | Não         | URL pública do site para metadados, sitemap e robots. Na Vercel, o domínio de produção é detectado sozinho. |
-
-## Scripts
-
-| Comando              | O que faz                                                   |
-| -------------------- | ----------------------------------------------------------- |
-| `npm run dev`        | Servidor de desenvolvimento com Turbopack                   |
-| `npm run build`      | Gera o Prisma Client e o build de produção                  |
-| `npm start`          | Sobe o build de produção                                    |
-| `npm run lint`       | ESLint                                                      |
-| `npm run typecheck`  | Gera os tipos de rota do Next e roda `tsc --noEmit`         |
-| `npm run format`     | Formata o projeto com Prettier (`format:check` só verifica) |
-| `npm run db:up`      | Sobe o PostgreSQL local com Docker                          |
-| `npm run db:migrate` | Cria e aplica migrations em desenvolvimento                 |
-| `npm run db:deploy`  | Aplica migrations pendentes (produção)                      |
-| `npm run db:studio`  | Abre o Prisma Studio                                        |
-
-Antes de abrir um PR, rode:
+O endereço usado nos metadados, sitemap e robots pode ser configurado opcionalmente:
 
 ```bash
-npm run lint && npm run typecheck && npm run format:check && npm run build
+NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run dev
 ```
 
-## Deploy na Vercel
+Em produção, a aplicação pode usar `NEXT_PUBLIC_SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL` ou `VERCEL_URL` para montar o endereço público.
 
-1. **Crie o banco.** No painel do projeto na Vercel, abra **Storage** e conecte um PostgreSQL (Neon, Supabase ou Prisma Postgres) ao ambiente _Production_.
-   - **Neon:** a integração cria `DATABASE_URL` (com pooler) e `DATABASE_URL_UNPOOLED` (direta, usada nas migrations).
-   - **Supabase:** crie `DATABASE_URL` com o valor de `POSTGRES_PRISMA_URL`. As migrations usam `POSTGRES_URL_NON_POOLING`, que a integração já cria.
-   - **Outro provedor:** crie `DATABASE_URL`. Se ele usar pooler, crie também `DATABASE_URL_UNPOOLED` com a conexão direta.
-2. **Separe os previews.** Em _Settings → Environment Variables_, não reutilize o banco de produção no ambiente _Preview_. Use um banco separado (um branch do Neon, por exemplo) ou deixe a variável vazia. Sem ela, o preview sobe em modo leitura.
-3. **Faça o deploy.** A Vercel roda o script `vercel-build`:
-   ```
-   prisma generate && node scripts/migrar.mjs && next build
-   ```
-   O `scripts/migrar.mjs` aplica as migrations pendentes (`prisma migrate deploy`) **só quando `VERCEL_ENV=production`**. Assim, uma migration ainda em revisão num PR nunca chega ao banco de produção. Sem banco configurado, a etapa é pulada.
+## Scripts disponíveis
 
-> **Por que não SQLite?** Na Vercel o sistema de arquivos é somente leitura e efêmero. Um arquivo `.db` não guardaria nada entre requisições.
+| Comando                | Finalidade                                          |
+| ---------------------- | --------------------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento com Turbopack. |
+| `npm run build`        | Gera a build otimizada de produção.                 |
+| `npm run start`        | Inicia a aplicação a partir da build.               |
+| `npm run lint`         | Executa o ESLint.                                   |
+| `npm run typecheck`    | Gera os tipos de rota e verifica o TypeScript.      |
+| `npm run format`       | Formata os arquivos com Prettier.                   |
+| `npm run format:check` | Confere se os arquivos estão formatados.            |
 
-## Rotas
+Antes de entregar ou abrir um pull request, execute:
 
-| Arquivo                                    | URL                            | Função                                         |
-| ------------------------------------------ | ------------------------------ | ---------------------------------------------- |
-| `app/page.tsx`                             | `/`                            | Página inicial                                 |
-| `app/vagas/page.tsx`                       | `/vagas`                       | Lista de vagas                                 |
-| `app/vagas/[id]/page.tsx`                  | `/vagas/1`                     | Detalhe da vaga e candidatura                  |
-| `app/vagas/nova/page.tsx`                  | `/vagas/nova`                  | Publicar vaga                                  |
-| `app/empresas/[slug]/page.tsx`             | `/empresas/aurora-tech`        | Perfil da empresa e suas vagas                 |
-| `app/empresas/[slug]/editar/page.tsx`      | `/empresas/aurora-tech/editar` | Editar perfil da empresa                       |
-| `app/sobre/page.tsx`                       | `/sobre`                       | Sobre o projeto e a equipe                     |
-| `app/(institucional)/termos/page.tsx`      | `/termos`                      | Termos de uso                                  |
-| `app/(institucional)/privacidade/page.tsx` | `/privacidade`                 | Privacidade                                    |
-| `app/api/vagas/route.ts`                   | `GET /api/vagas`               | Vagas abertas em JSON                          |
-| `app/api/empresas/[slug]/route.ts`         | `GET /api/empresas/:slug`      | Perfil da empresa em JSON (404 se não existir) |
-| `app/vagas/[id]/not-found.tsx`             | `/vagas/999`                   | Vaga inexistente (HTTP 404)                    |
-| `app/empresas/[slug]/not-found.tsx`        | `/empresas/nada`               | Empresa inexistente (HTTP 404)                 |
-| `app/not-found.tsx`                        | qualquer URL inválida          | 404 geral                                      |
-
-### Tabela do build
-
-```
-Route (app)                   Revalidate  Expire
-┌ ○ /
-├ ƒ /api/empresas/[slug]
-├ ƒ /api/vagas
-├   /empresas/[slug]
-│ ├ ● /empresas/aurora-tech           5m      1y
-│ ├ ● /empresas/mare-digital          5m      1y
-│ └ ● /empresas/nuvem-norte           5m      1y
-├ ƒ /empresas/[slug]/editar
-├ ○ /sitemap.xml                      5m      1y
-├ ○ /vagas                            5m      1y
-├   /vagas/[id]
-│ ├ ● /vagas/1                        5m      1y
-│ └ ● [+5 more paths]
-└ ○ /vagas/nova                       1h      1y
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-- `○` estática, `●` pré-gerada com `generateStaticParams`, `ƒ` dinâmica.
-- As vagas publicadas depois do build são montadas na primeira visita.
-- As Server Actions chamam `revalidatePath`, então quem publica, arquiva, edita ou se candidata vê o resultado na hora, sem esperar o `revalidate`.
+## Arquitetura
 
-## Diário das aulas
+```text
+app/
+├── (institucional)/       Termos, privacidade e layout institucional
+├── empresas/[slug]/       Perfil e edição de empresas
+├── vagas/                 Catálogo, publicação e detalhes de vagas
+├── error.tsx              Tratamento global de erro
+├── not-found.tsx          Página para recursos inexistentes
+└── layout.tsx             Shell global da aplicação
 
-<details>
-<summary><strong>Aula 01: ambiente e componentes</strong></summary>
+components/
+├── compartilhados/        Navegação, estados e cabeçalhos reutilizáveis
+├── formularios/           Campos, avisos, envio e estado de formulários
+├── inicio/                Componentes exclusivos da página inicial
+├── layout/                Cabeçalho, links de menu e rodapé
+├── ui/                    Primitivos visuais reutilizáveis
+└── vagas/                 Cards, filtros, descrições e candidatura
 
-Um componente é uma parte independente da interface que pode ser reutilizada. O cabeçalho é escrito uma vez em `components/layout/Cabecalho.tsx` e colocado no layout raiz, então qualquer mudança aparece em todas as páginas. A navegação interna usa `Link`, e o layout define o `metadata` com o template de título `%s | Leque de Vagas`.
+lib/
+├── api.ts                 Única fachada de comunicação com a API remota
+├── acoes.ts               Ações compartilhadas
+├── constantes.ts          Áreas, senioridades, navegação e equipe
+├── esquemas.ts            Schemas de validação com Zod
+├── formulario.ts          Tipos e utilitários de formulários
+├── tipos.ts               Contratos TypeScript
+└── texto.ts               Funções de tratamento de textos
+```
 
-</details>
+### Decisões de arquitetura
 
-<details>
-<summary><strong>Aula 02: mapa de rotas</strong></summary>
+- As páginas usam Server Components por padrão.
+- Componentes Client são usados somente quando há estado, evento ou API do navegador.
+- A camada `lib/api.ts` centraliza `fetch`, normalização de respostas, cache e tratamento de erros.
+- Páginas e componentes não importam JSON, Prisma ou `fetch` diretamente.
+- Formulários utilizam Server Actions e validam os dados com Zod antes da chamada externa.
+- Componentes em `components/ui` são genéricos e não conhecem regras específicas de vagas ou empresas.
+- Dados do catálogo não possuem fallback local: se a API estiver indisponível, a aplicação exibe o estado de erro correspondente.
 
-A pasta `[id]` funciona como um molde: em vez de uma página por vaga, o Next.js lê o `id` da URL e a página busca o registro correspondente. O grupo `(institucional)` organiza `/termos` e `/privacidade` sem adicionar esse nome ao endereço.
+## API consumida
 
-O link **Vagas** do menu fica ativo também em `/vagas/1`, porque o detalhe pertence à área de vagas. A exceção é `/vagas/nova`, que tem item próprio (**Publicar vaga**).
+A camada de integração está em [`lib/api.ts`](./lib/api.ts). Entre os recursos utilizados estão:
 
-</details>
+```text
+GET    /vagas
+GET    /vagas/{id}
+GET    /empresas
+GET    /empresas/{slug}
+GET    /vagas/{id}/candidaturas
+POST   /vagas
+PATCH  /vagas/{id}
+POST   /vagas/{id}/candidaturas
+PUT    /empresas/{slug}
+```
 
-<details>
-<summary><strong>Aula 03: a fronteira entre servidor e cliente</strong></summary>
+As respostas diretas e respostas envelopadas em `data` são normalizadas pela aplicação. Erros HTTP de validação, conflito, recurso inexistente e indisponibilidade do servidor são tratados pela mesma camada.
 
-| Arquivo                                         | Por que é Client Component                                                                |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `app/**/error.tsx`                              | O boundary de erro roda no navegador para oferecer `retry()`, que busca os dados de novo. |
-| `components/layout/MenuLink.tsx`                | Usa `usePathname` para marcar o item ativo.                                               |
-| `components/compartilhados/BotaoVoltar.tsx`     | Usa `useRouter().back()`, com `/vagas` como destino quando não há histórico.              |
-| `components/compartilhados/BotaoCopiarLink.tsx` | Usa a Clipboard API, com fallback para navegadores antigos.                               |
-| `app/**/formulario.tsx`                         | Usam `useActionState` para mostrar erros e o estado de envio.                             |
+## Fluxos principais
 
-Layouts e páginas continuam sendo Server Components. O carregamento inicial fica menor, e só os controles interativos descem para o navegador.
+### Buscar uma vaga
 
-</details>
+1. A pessoa acessa `/vagas`.
+2. O servidor consulta o catálogo remoto.
+3. O componente de filtros aplica busca e filtros no cliente.
+4. A pessoa abre `/vagas/[id]` para consultar os detalhes.
 
-<details>
-<summary><strong>Aula 04: a página que busca</strong></summary>
+### Candidatar-se
 
-- As vagas e empresas do catálogo ficam em `dados/*.json` e são buscadas pelo endereço cru do GitHub (`lib/dados/catalogo.ts`). Todo `fetch` confere `resposta.ok` antes do `.json()`, para um 404 não virar `Unexpected token '<'`.
-- **Cache:** vagas com `revalidate: 300` (o próprio GitHub responde com `max-age=300`) e empresas com `revalidate: 3600`, porque mudam menos. Cada `fetch` tem uma tag (`vagas` e `empresas`).
-- **Streaming:** `app/vagas/page.tsx` não é `async`. O título chega na hora, e o contador e a lista carregam em `<Suspense>` separados, com esqueletos da mesma altura do conteúdo real. Na página de detalhe, só as "Vagas parecidas" ficam num `<Suspense>`.
-- **Por que não há `loading.tsx` em `/vagas`:** um `loading.tsx` faz o streaming começar antes da página decidir se a vaga existe. Com isso, `/vagas/999` responderia HTTP 200 em vez de 404, e esse 200 ficaria no cache. Os `<Suspense>` dentro da página dão o mesmo efeito visual sem esse problema.
-- **Erros:** `notFound()` trata o que não existe (`/vagas/999`). O `error.tsx` trata o que falhou (banco fora do ar, por exemplo), com um botão que chama `retry()`. Se o GitHub falhar, o catálogo usa a cópia local de `dados/`.
-- **Metadados:** rotas dinâmicas usam `generateMetadata`. A busca repetida entre metadata e página não vai duas vezes à fonte: o `fetch` do catálogo é memoizado pelo Next, e as leituras do banco passam por `cache()` do React (`lib/api.ts`).
+1. A pessoa preenche o formulário na página da vaga.
+2. A Server Action valida os campos com Zod.
+3. A aplicação envia a candidatura para a API do curso.
+4. O resultado é apresentado no próprio formulário, sem redirecionamento obrigatório.
 
-</details>
+### Publicar uma vaga
 
-<details>
-<summary><strong>Aula 05: formulários e Server Actions</strong></summary>
+1. A empresa acessa `/vagas/nova`.
+2. O formulário coleta empresa, área, senioridade, formato, descrição e indicação para iniciantes.
+3. Os dados são validados antes do envio.
+4. A API recebe a nova vaga e a aplicação revalida as páginas afetadas.
 
-- Os formulários de publicar vaga, candidatura e editar empresa enviam para Server Actions (`acoes.ts` ao lado de cada rota).
-- Os esquemas Zod ficam em `lib/esquemas.ts`, e as opções dos `<select>` vêm de `lib/constantes.ts`, para o formulário e a validação nunca discordarem.
-- O hook `useFormulario` combina `useActionState` com envio pelo `onSubmit`. Assim, o React não limpa os campos depois da resposta e a pessoa corrige só o que estava errado. O `action` do `<form>` continua lá para funcionar sem JavaScript.
-- `BotaoDeEnviar` desabilita o botão e troca o texto enquanto envia.
+## Acessibilidade e responsividade
 
-</details>
+O projeto utiliza uma abordagem mobile-first e contempla:
 
-<details>
-<summary><strong>Aula 06: banco de dados com Prisma</strong></summary>
+- navegação por teclado;
+- foco visível;
+- link de acessibilidade para pular ao conteúdo;
+- labels associados aos campos;
+- mensagens anunciadas por `role="alert"` ou `role="status"`;
+- contagem de resultados com `aria-live`;
+- contraste e estados de interação definidos para o tema escuro;
+- grids adaptáveis para diferentes larguras de viewport.
 
-- `prisma/schema.prisma` define `Vaga`, `Empresa` e `Candidatura` em PostgreSQL.
-- O banco guarda o que nasce pelo site, e o JSON continua sendo o catálogo. `lib/api.ts` junta as duas fontes.
-- As decisões de modelagem (empresa editada vence o JSON, candidatura sem chave estrangeira, arquivamento lógico, resiliência) estão em [`DADOS.md`](./DADOS.md).
+## Organização para desenvolvimento em equipe
 
-</details>
+Crie uma branch específica para cada tarefa:
+
+```bash
+git switch main
+git pull origin main
+git switch -c feat/nome-da-tarefa
+```
+
+Use nomes de branch objetivos:
+
+```text
+feat/filtros-de-vagas
+fix/erro-candidatura
+refactor/componentes-de-layout
+docs/readme-do-projeto
+```
+
+Padrão recomendado para commits:
+
+```text
+feat: add vacancy filters
+fix: handle remote api errors
+refactor: organize shared layout components
+docs: add project setup guide
+```
+
+Antes de abrir um pull request:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm run build
+git status
+```
+
+Não faça `git push --force` na branch `main`. Alterações devem passar por revisão e integração controlada.
 
 ## Equipe
 
-| Integrante                |
-| ------------------------- |
-| **Matheus Ramalho**       |
-| **Caio Graciano Nobrega** |
-| **Rodolfo Santiago**      |
-| **João Victor Andrade**   |
+- Matheus Ramalho
+- Caio Graciano Nobrega
+- Rodolfo Santiago
+- João Victor Andrade
 
----
+## Contexto acadêmico
 
-<sub>Projeto acadêmico, sem fins comerciais. As vagas e empresas exibidas são fictícias.</sub>
+Projeto desenvolvido como atividade acadêmica prática, aplicando conceitos de Next.js, React, TypeScript, componentização, Server Components, Server Actions, validação, consumo de API, responsividade e acessibilidade.
+
+As informações de vagas e empresas apresentadas pela plataforma pertencem ao catálogo disponibilizado pela API do curso e devem ser consideradas parte do ambiente acadêmico da disciplina.
