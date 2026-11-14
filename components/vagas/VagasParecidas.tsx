@@ -22,19 +22,19 @@ export default async function VagasParecidas({ area, id }: { area: string; id: s
             {parecidas.map((vaga) => (
               <li className="py-3 first:pt-0 last:pb-0" key={vaga.id}>
                 <Link
-                  className="font-semibold text-violet-700 hover:underline"
+                  className="font-semibold text-violet-300 hover:text-violet-200"
                   href={`/vagas/${vaga.id}`}
                 >
                   {vaga.titulo}
                 </Link>
-                <small className="block text-slate-500">
+                <small className="block text-slate-400">
                   {vaga.empresa} · {vaga.local}
                 </small>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-500">Ainda não encontramos outra vaga nesta área.</p>
+          <p className="text-sm text-slate-400">Ainda não encontramos outra vaga nesta área.</p>
         )}
       </CardContent>
     </Card>

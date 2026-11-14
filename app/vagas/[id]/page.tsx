@@ -44,22 +44,26 @@ export default async function PaginaDaVaga({ params }: Props) {
   const empresa = await buscarEmpresa(vaga.empresaSlug);
 
   return (
-    <article>
+    <article className="pb-24">
       <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16">
         <div className="min-w-0">
-          <Sobretitulo>{vaga.area}</Sobretitulo>
-          <h1 className="text-4xl leading-tight font-black tracking-tight text-balance break-words text-slate-900 sm:text-6xl">
-            {vaga.titulo}
-          </h1>
-          <p className="mt-3 text-lg text-slate-500">
-            {vaga.empresa} · {vaga.local}
-          </p>
-
-          <div className="mt-6">
-            <EtiquetasDaVaga vaga={vaga} />
+          <div className="rounded-xl bg-ink-950 px-6 py-8 text-white shadow-xl shadow-ink-950/15 sm:px-9 sm:py-10">
+            <Sobretitulo className="text-coral-500">{vaga.area}</Sobretitulo>
+            <h1 className="text-4xl leading-[1.02] font-black tracking-[-0.04em] text-balance break-words text-white sm:text-5xl">
+              {vaga.titulo}
+            </h1>
+            <p className="mt-4 text-lg text-slate-300">
+              {vaga.empresa} <span className="text-coral-500">·</span> {vaga.local}
+            </p>
+            <div className="mt-7">
+              <EtiquetasDaVaga vaga={vaga} />
+            </div>
           </div>
 
-          <section aria-labelledby="titulo-sobre-vaga" className="mt-10">
+          <section
+            aria-labelledby="titulo-sobre-vaga"
+            className="mt-8 rounded-xl border border-slate-800 bg-ink-900 p-6 shadow-sm sm:p-8"
+          >
             <h2 id="titulo-sobre-vaga" className="sr-only">
               Sobre a vaga
             </h2>
@@ -67,7 +71,7 @@ export default async function PaginaDaVaga({ params }: Props) {
           </section>
 
           {candidaturas !== null && (
-            <p className="mt-8 flex items-center gap-2 text-sm text-slate-500">
+            <p className="mt-8 flex items-center gap-2 text-sm text-slate-400">
               <Users aria-hidden="true" className="size-4" />
               {candidaturas === 0
                 ? "Nenhuma candidatura registrada até o momento."
@@ -88,20 +92,20 @@ export default async function PaginaDaVaga({ params }: Props) {
 
           <section
             aria-labelledby="titulo-candidatura"
-            className="mt-14 border-t border-slate-200 pt-10"
+            className="mt-10 rounded-xl border border-slate-800 bg-ink-900 p-6 shadow-sm sm:p-8"
           >
-            <h2
-              id="titulo-candidatura"
-              className="text-2xl font-black tracking-tight text-slate-900"
-            >
+            <h2 id="titulo-candidatura" className="text-2xl font-black tracking-tight text-white">
               Candidatar-se a esta vaga
             </h2>
-            <p className="mt-2 mb-8 text-slate-600">
+            <p className="mt-2 mb-8 text-slate-400">
               {" "}
               Informe seu nome, seu e-mail e as habilidades que você já pratica. Não é preciso criar
               conta. Por ser um projeto acadêmico, a candidatura fica registrada na plataforma, mas
               não é encaminhada a nenhuma empresa. Saiba mais na{" "}
-              <Link className="font-semibold text-violet-700 hover:underline" href="/privacidade">
+              <Link
+                className="font-semibold text-violet-300 hover:text-violet-200"
+                href="/privacidade"
+              >
                 Política de Privacidade
               </Link>
               .

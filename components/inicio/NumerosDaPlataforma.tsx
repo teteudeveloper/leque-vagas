@@ -27,11 +27,11 @@ export default async function NumerosDaPlataforma() {
 
 function Grade({ itens }: { itens: { valor: number; rotulo: string }[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 shadow-sm sm:grid-cols-4">
       {itens.map((item) => (
-        <div key={item.rotulo} className="flex flex-col-reverse gap-1 bg-white px-6 py-5">
-          <dt className="text-sm text-slate-500">{item.rotulo}</dt>
-          <dd className="text-3xl font-black tracking-tight text-violet-700">{item.valor}</dd>
+        <div key={item.rotulo} className="flex flex-col-reverse gap-1 bg-ink-900 px-6 py-5">
+          <dt className="text-sm text-slate-400">{item.rotulo}</dt>
+          <dd className="text-3xl font-black tracking-tight text-white">{item.valor}</dd>
         </div>
       ))}
     </dl>
@@ -42,10 +42,10 @@ export function NumerosDaPlataformaEsqueleto() {
   return (
     <div
       aria-hidden="true"
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4"
+      className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 sm:grid-cols-4"
     >
       {[1, 2, 3, 4].map((item) => (
-        <div key={item} className="grid gap-2 bg-white px-6 py-5">
+        <div key={item} className="grid gap-2 bg-ink-900 px-6 py-5">
           <Skeleton className="h-8 w-12" />
           <Skeleton className="h-4 w-24" />
         </div>

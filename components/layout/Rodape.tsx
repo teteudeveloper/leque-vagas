@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EQUIPE } from "@/lib/constantes";
 
 const COLUNAS = [
@@ -25,22 +26,27 @@ const COLUNAS = [
 
 export default function Rodape() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white text-sm text-slate-500">
-      <div className="mx-auto grid w-[min(1080px,calc(100%-2.5rem))] gap-10 py-12 sm:grid-cols-[1.5fr_repeat(3,1fr)]">
+    <footer className="mt-20 bg-ink-950 text-sm text-slate-300">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-2.5rem))] gap-12 py-14 sm:grid-cols-[1.5fr_repeat(3,1fr)] lg:py-16">
         <div className="max-w-xs">
-          <p className="text-base font-extrabold text-violet-700">Leque de Vagas</p>
-          <p className="mt-2 leading-relaxed">
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 place-items-center overflow-hidden rounded-lg bg-coral-500">
+              <Image src="/icon.svg" alt="" width={36} height={36} />
+            </span>
+            <p className="text-base font-extrabold tracking-tight text-white">Leque de Vagas</p>
+          </div>
+          <p className="mt-4 leading-relaxed text-slate-400">
             Vagas de tecnologia para quem está começando, com requisitos claros e candidatura
             simples, sem cadastro.
           </p>
         </div>
         {COLUNAS.map((coluna) => (
           <nav key={coluna.titulo} aria-label={coluna.titulo}>
-            <p className="mb-3 font-bold text-slate-900">{coluna.titulo}</p>
+            <p className="mb-4 font-bold text-white">{coluna.titulo}</p>
             <ul className="space-y-2">
               {coluna.links.map((link) => (
                 <li key={link.rotulo}>
-                  <Link className="hover:text-violet-700" href={link.href}>
+                  <Link className="transition-colors hover:text-violet-300" href={link.href}>
                     {link.rotulo}
                   </Link>
                 </li>
@@ -49,8 +55,8 @@ export default function Rodape() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-slate-100">
-        <p className="mx-auto w-[min(1080px,calc(100%-2.5rem))] py-5 text-xs leading-relaxed">
+      <div className="border-t border-slate-800">
+        <p className="mx-auto w-[min(1120px,calc(100%-2.5rem))] py-5 text-xs leading-relaxed text-slate-500">
           © {new Date().getFullYear()} Leque de Vagas · Projeto acadêmico desenvolvido por{" "}
           {EQUIPE.slice(0, -1).join(", ")} e {EQUIPE.at(-1)}. Vagas e empresas do catálogo são
           fictícias.

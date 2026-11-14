@@ -10,7 +10,7 @@ export default function DescricaoDaVaga({ texto }: { texto: string }) {
     .filter(Boolean);
 
   return (
-    <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-slate-700">
+    <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-slate-300">
       {blocos.map((bloco, indice) => {
         const linhas = bloco.split("\n").map((linha) => linha.trim());
         const [primeira, ...resto] = linhas;
@@ -21,7 +21,7 @@ export default function DescricaoDaVaga({ texto }: { texto: string }) {
         return (
           <div key={indice}>
             {subtitulo && (
-              <h3 className="mt-8 mb-2 text-base font-bold text-slate-900">
+              <h3 className="mt-8 mb-2 text-base font-bold text-slate-100">
                 {subtitulo.slice(0, -1)}
               </h3>
             )}

@@ -16,10 +16,10 @@ export default function Sobre() {
     <article className="py-20 sm:py-24">
       <div className="max-w-2xl">
         <Sobretitulo>Sobre o Leque de Vagas</Sobretitulo>
-        <h1 className="mb-8 text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
+        <h1 className="mb-8 text-4xl font-black tracking-tight text-white sm:text-5xl">
           A primeira vaga em tecnologia não deveria exigir experiência anterior.
         </h1>
-        <div className="space-y-5 text-lg leading-relaxed text-slate-600">
+        <div className="space-y-5 text-lg leading-relaxed text-slate-400">
           <p>
             Muita gente estuda programação, dados ou design por meses e esbarra no mesmo obstáculo:
             vagas “júnior” que pedem anos de experiência. O Leque de Vagas existe para encurtar essa
@@ -37,20 +37,17 @@ export default function Sobre() {
 
       <section aria-labelledby="titulo-compromissos" className="mt-20">
         <Sobretitulo>Compromissos</Sobretitulo>
-        <h2
-          id="titulo-compromissos"
-          className="mb-8 text-3xl font-black tracking-tight text-slate-900"
-        >
+        <h2 id="titulo-compromissos" className="mb-8 text-3xl font-black tracking-tight text-white">
           O que você encontra em toda vaga
         </h2>
         <ul className="grid gap-4 sm:grid-cols-3">
           {PRINCIPIOS.map((principio) => (
             <li
               key={principio.titulo}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="border-y border-slate-800 py-6 sm:px-5 sm:first:pl-0"
             >
-              <h3 className="mb-2 font-bold text-slate-900">{principio.titulo}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{principio.texto}</p>
+              <h3 className="mb-2 font-bold text-slate-100">{principio.titulo}</h3>
+              <p className="text-sm leading-relaxed text-slate-400">{principio.texto}</p>
             </li>
           ))}
         </ul>
@@ -58,26 +55,26 @@ export default function Sobre() {
 
       <section aria-labelledby="titulo-equipe" className="mt-20 max-w-3xl">
         <Sobretitulo>Equipe</Sobretitulo>
-        <h2 id="titulo-equipe" className="mb-4 text-3xl font-black tracking-tight text-slate-900">
+        <h2 id="titulo-equipe" className="mb-4 text-3xl font-black tracking-tight text-white">
           Quem desenvolve a plataforma
         </h2>
-        <p className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-600">
-          O Leque de Vagas é um projeto acadêmico construído com Next.js, React, TypeScript e
-          PostgreSQL, desenvolvido em equipe ao longo da disciplina de desenvolvimento web.
+        <p className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-400">
+          O Leque de Vagas é um projeto acadêmico construído com Next.js, React, TypeScript e uma
+          API própria, desenvolvido em equipe ao longo da disciplina de desenvolvimento web.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {EQUIPE.map((pessoa) => (
             <li
               key={pessoa}
-              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4"
+              className="flex items-center gap-4 rounded-xl border border-slate-800 bg-ink-900 px-5 py-4"
             >
               <span
                 aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-violet-50 text-sm font-black text-violet-700"
+                className="flex size-10 shrink-0 items-center justify-center rounded-md border border-violet-500/30 bg-violet-950 text-sm font-black text-violet-200"
               >
                 {iniciais(pessoa)}
               </span>
-              <span className="font-semibold text-slate-800">{pessoa}</span>
+              <span className="font-semibold text-slate-200">{pessoa}</span>
             </li>
           ))}
         </ul>

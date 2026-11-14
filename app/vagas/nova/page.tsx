@@ -28,17 +28,19 @@ export default async function PublicarVaga() {
         titulo="Publique uma vaga"
         descricao="A vaga é publicada imediatamente e passa a aceitar candidaturas. Todos os campos são obrigatórios, exceto a opção “Aceita iniciantes”."
       />
-      <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16">
-        <FormularioDeVaga empresas={empresas} />
-        <Card className="h-max lg:sticky lg:top-8">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div className="border-t border-slate-800 pt-8">
+          <FormularioDeVaga empresas={empresas} />
+        </div>
+        <Card className="h-max lg:sticky lg:top-28">
           <CardHeader>
             <CardTitle>Como escrever uma boa vaga</CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="grid gap-3 text-sm leading-relaxed text-slate-600">
+            <ul className="grid gap-3 text-sm leading-relaxed text-slate-400">
               {BOAS_PRATICAS.map((dica) => (
                 <li key={dica} className="flex gap-2.5">
-                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-violet-700" />
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-coral-500" />
                   {dica}
                 </li>
               ))}

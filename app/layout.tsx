@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#6d28d9" };
+export const viewport: Viewport = { themeColor: "#08131f" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Pular para o conteúdo
         </a>
         <Cabecalho />
-        <main id="conteudo" className="mx-auto w-[min(1080px,calc(100%-2.5rem))] flex-1">
+        <main id="conteudo" className="mx-auto w-[min(1120px,calc(100%-2.5rem))] flex-1">
           {children}
         </main>
         <Rodape />

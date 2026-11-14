@@ -20,8 +20,8 @@ export default function AvisoDoFormulario({
       className={cn(
         "flex items-start gap-3 rounded-xl border px-4 py-3 text-sm",
         tipo === "sucesso"
-          ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-          : "border-red-200 bg-red-50 text-red-900",
+          ? "border-emerald-500/30 bg-emerald-950/40 text-emerald-200"
+          : "border-red-500/30 bg-red-950/40 text-red-200",
         className,
       )}
     >

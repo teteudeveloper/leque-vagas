@@ -12,7 +12,9 @@ export default function EtiquetasDaVaga({ vaga }: { vaga: Vaga }) {
       </li>
       {vaga.aceitaIniciante && (
         <li>
-          <Badge className="bg-emerald-50 text-emerald-700">Aceita iniciantes</Badge>
+          <Badge className="border-emerald-500/30 bg-emerald-950/60 text-emerald-200">
+            Aceita iniciantes
+          </Badge>
         </li>
       )}
     </ul>

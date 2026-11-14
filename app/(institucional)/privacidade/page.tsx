@@ -52,7 +52,7 @@ export default function Privacidade() {
         apagadas a qualquer momento, já que se trata de um ambiente acadêmico. A plataforma ainda
         não tem um canal de atendimento próprio: para pedir a exclusão antecipada dos seus dados,
         fale com um dos integrantes da equipe listados na página{" "}
-        <Link className="font-semibold text-violet-700 hover:underline" href="/sobre">
+        <Link className="font-semibold text-violet-300 hover:text-violet-200" href="/sobre">
           Sobre
         </Link>
         .

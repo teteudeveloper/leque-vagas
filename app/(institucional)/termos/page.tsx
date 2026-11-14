@@ -46,7 +46,7 @@ export default function Termos() {
       <p>
         É permitida uma única candidatura por e-mail em cada vaga. Para testar a plataforma,
         recomendamos usar um endereço de teste. Os dados enviados seguem a{" "}
-        <Link className="font-semibold text-violet-700 hover:underline" href="/privacidade">
+        <Link className="font-semibold text-violet-300 hover:text-violet-200" href="/privacidade">
           Política de Privacidade
         </Link>
         .

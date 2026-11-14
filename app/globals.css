@@ -1,12 +1,50 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink-950: #0b0e12;
+  --color-ink-900: #141a22;
+  --color-ink-800: #1b2430;
+  --color-paper-50: #f4f7f7;
+  --color-paper-100: #e8eef0;
+  --color-coral-400: #e5c16f;
+  --color-coral-500: #d6a84f;
+  --color-coral-600: #c99636;
+  --color-coral-700: #ad7d22;
+
+  /* Primary: teal/petroleum, replacing the default purple accent. */
+  --color-violet-50: #eff6ff;
+  --color-violet-100: #dbeafe;
+  --color-violet-200: #bfdbfe;
+  --color-violet-300: #93c5fd;
+  --color-violet-400: #60a5fa;
+  --color-violet-500: #3b82f6;
+  --color-violet-600: #2563eb;
+  --color-violet-700: #1d4ed8;
+  --color-violet-800: #1e40af;
+  --color-violet-900: #1e3a8a;
+  --color-violet-950: #172554;
+
+  /* Secondary: warm orange for calls to action and highlights. */
+  --color-fuchsia-50: #fffbeb;
+  --color-fuchsia-100: #fef3c7;
+  --color-fuchsia-200: #fde68a;
+  --color-fuchsia-300: #fcd34d;
+  --color-fuchsia-400: #fbbf24;
+  --color-fuchsia-500: #f59e0b;
+  --color-fuchsia-600: #d97706;
+  --color-fuchsia-700: #b45309;
+  --color-fuchsia-800: #92400e;
+  --color-fuchsia-900: #78350f;
+  --color-fuchsia-950: #451a03;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-[#fffdfb] text-slate-900 antialiased;
+    @apply bg-ink-950 text-slate-100 antialiased;
   }
 
   ::selection {
@@ -15,5 +53,17 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-violet-600;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0e12;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid #0b0e12;
+    border-radius: 999px;
+    background: #354252;
   }
 }

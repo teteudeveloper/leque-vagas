@@ -9,13 +9,8 @@ out/
 # Vercel
 .vercel/
 
-# variáveis de ambiente (o modelo fica em .env.example)
+# variáveis de ambiente locais
 .env*
-!.env.example
-
-# banco SQLite antigo (o projeto agora usa PostgreSQL)
-prisma/*.db
-prisma/*.db-journal
 
 # arquivos do sistema
 .DS_Store

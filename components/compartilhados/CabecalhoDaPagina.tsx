@@ -6,7 +6,7 @@ export function Sobretitulo({ children, className }: { children: ReactNode; clas
   return (
     <p
       className={cn(
-        "mb-3 text-xs font-extrabold tracking-[0.12em] text-violet-700 uppercase",
+        "mb-3 text-xs font-extrabold tracking-[0.12em] text-violet-300 uppercase",
         className,
       )}
     >
@@ -27,13 +27,17 @@ export default function CabecalhoDaPagina({
   acao?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-      <div className="max-w-2xl">
+    <div className="mb-10 flex flex-col items-start justify-between gap-5 border-b border-slate-800 pb-8 sm:flex-row sm:items-end">
+      <div className="max-w-3xl">
         <Sobretitulo>{sobretitulo}</Sobretitulo>
-        <h1 className="text-4xl font-black tracking-tight break-words text-slate-900 sm:text-6xl">
+        <h1 className="text-4xl font-black tracking-[-0.04em] break-words text-white sm:text-5xl">
           {titulo}
         </h1>
-        {descricao && <p className="mt-4 text-lg leading-relaxed text-slate-600">{descricao}</p>}
+        {descricao && (
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            {descricao}
+          </p>
+        )}
       </div>
       {acao}
     </div>

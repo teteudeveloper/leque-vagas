@@ -26,8 +26,8 @@ export default function MenuLink({ href, children }: { href: string; children: R
   return (
     <Link
       className={cn(
-        "border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap transition-colors hover:border-violet-600 hover:text-violet-700 sm:py-6",
-        ativo && "border-violet-600 text-violet-700",
+        "border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap transition-colors hover:border-coral-500 hover:text-white sm:py-6",
+        ativo && "border-coral-500 text-white",
       )}
       href={href}
       aria-current={ativo ? "page" : undefined}

@@ -101,7 +101,7 @@ export default function FormularioDeVaga({ empresas }: { empresas: Empresa[] }) 
         )}
       </Campo>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 has-checked:border-violet-300 has-checked:bg-violet-50/60">
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-700 bg-ink-900 p-4 has-checked:border-violet-400 has-checked:bg-violet-950/40">
         <input
           type="checkbox"
           name="aceitaIniciante"
@@ -109,8 +109,8 @@ export default function FormularioDeVaga({ empresas }: { empresas: Empresa[] }) 
           className="mt-1 size-4 accent-violet-600"
         />
         <span>
-          <span className="block font-semibold text-slate-800">Aceita iniciantes</span>
-          <span className="block text-sm text-slate-500">
+          <span className="block font-semibold text-slate-200">Aceita iniciantes</span>
+          <span className="block text-sm text-slate-400">
             Marque se a vaga é aberta a pessoas em transição de carreira ou sem experiência
             anterior.
           </span>

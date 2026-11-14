@@ -23,7 +23,7 @@ export default async function EditarEmpresa({ params }: Props) {
   return (
     <section className="py-12 pb-24">
       <Link
-        className="mb-12 inline-flex items-center gap-1.5 font-bold text-violet-700 hover:underline"
+        className="mb-12 inline-flex items-center gap-1.5 font-bold text-violet-300 hover:text-violet-200"
         href={`/empresas/${empresa.slug}`}
       >
         <ArrowLeft aria-hidden="true" className="size-4" />

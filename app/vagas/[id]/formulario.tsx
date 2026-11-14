@@ -70,14 +70,14 @@ export default function FormularioDeCandidatura({ vagaId }: { vagaId: string }) 
         className="grid gap-3"
         aria-describedby={erroHabilidades ? "campo-habilidades-erro" : undefined}
       >
-        <legend className="mb-3 text-sm font-semibold text-slate-800">
+        <legend className="mb-3 text-sm font-semibold text-slate-200">
           Habilidades que você já pratica
         </legend>
         <div className="flex flex-wrap gap-2">
           {HABILIDADES.map((habilidade) => (
             <label
               key={habilidade}
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-colors select-none hover:border-violet-400 has-checked:border-violet-600 has-checked:bg-violet-50 has-checked:text-violet-800 has-focus-visible:ring-2 has-focus-visible:ring-violet-500"
+              className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-700 bg-ink-800 px-3.5 py-1.5 text-sm font-medium text-slate-300 transition-colors select-none hover:border-violet-400 has-checked:border-violet-500 has-checked:bg-violet-950 has-checked:text-violet-200 has-focus-visible:ring-2 has-focus-visible:ring-violet-500"
             >
               <input
                 type="checkbox"

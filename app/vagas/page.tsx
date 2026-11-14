@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import CabecalhoDaPagina from "@/components/compartilhados/CabecalhoDaPagina";
-import ListaDeVagas from "@/components/vagas/ListaDeVagas";
+import FiltrosDeVagas from "@/components/vagas/FiltrosDeVagas";
 import ListaEsqueleto from "@/components/vagas/ListaEsqueleto";
 import NumerosDoCatalogo from "@/components/vagas/NumerosDoCatalogo";
 import NumerosEsqueleto from "@/components/vagas/NumerosEsqueleto";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 // cada um no seu <Suspense>, para um bloco não segurar o outro.
 export default function PaginaDeVagas() {
   return (
-    <section>
+    <section className="max-w-5xl">
       <CabecalhoDaPagina
         sobretitulo="Oportunidades"
         titulo="Vagas de tecnologia"
@@ -28,14 +28,16 @@ export default function PaginaDeVagas() {
           </Suspense>
         }
       />
-      <Suspense fallback={<ListaEsqueleto />}>
-        <Listagem />
-      </Suspense>
+      <div className="border-t border-slate-800 pt-8">
+        <Suspense fallback={<ListaEsqueleto />}>
+          <Listagem />
+        </Suspense>
+      </div>
     </section>
   );
 }
 
 async function Listagem() {
   const vagas = await listarVagas();
-  return <ListaDeVagas vagas={vagas} />;
+  return <FiltrosDeVagas vagas={vagas} />;
 }
