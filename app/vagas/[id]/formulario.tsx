@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import AvisoDoFormulario from "@/components/formularios/AvisoDoFormulario";
 import BotaoDeEnviar from "@/components/formularios/BotaoDeEnviar";
+import { MensagemDeErro } from "@/components/formularios/Campo";
 import { useFormulario } from "@/components/formularios/useFormulario";
-import Campo, { MensagemDeErro } from "@/components/formularios/Campo";
-import { Input } from "@/components/ui/input";
 import { HABILIDADES } from "@/lib/constantes";
 import { enviarCandidatura } from "./acoes";
 
+/* Não há campo de nome nem de e-mail: quem se candidata é quem está na
+   sessão, e a Server Action lê os dois da conta. */
 export default function FormularioDeCandidatura({ vagaId }: { vagaId: string }) {
   const { estado, pendente, envio, formulario } = useFormulario(enviarCandidatura);
   const sucesso = useRef<HTMLDivElement>(null);
@@ -24,7 +26,12 @@ export default function FormularioDeCandidatura({ vagaId }: { vagaId: string }) 
       <div ref={sucesso} tabIndex={-1} className="outline-none">
         <AvisoDoFormulario tipo="sucesso">
           <strong className="font-bold">Candidatura registrada</strong>
-          <span>{estado.mensagem}</span>
+          <span>
+            {estado.mensagem}{" "}
+            <Link className="font-semibold underline" href="/painel">
+              Ver na minha área
+            </Link>
+          </span>
         </AvisoDoFormulario>
       </div>
     );
@@ -39,32 +46,21 @@ export default function FormularioDeCandidatura({ vagaId }: { vagaId: string }) 
 
       {estado.mensagem && (
         <AvisoDoFormulario key={envio} tipo="erro">
-          {estado.mensagem}
+          <span>{estado.mensagem}</span>
+          {estado.mensagem.startsWith("Entre") && (
+            <span>
+              <Link className="font-semibold underline" href="/entrar">
+                Entrar
+              </Link>{" "}
+              ou{" "}
+              <Link className="font-semibold underline" href="/cadastro">
+                criar uma conta
+              </Link>
+              .
+            </span>
+          )}
         </AvisoDoFormulario>
       )}
-
-      <Campo nome="nome" rotulo="Nome completo" erro={estado.erros.nome}>
-        {(controle) => (
-          <Input {...controle} autoComplete="name" defaultValue={estado.valores.nome} />
-        )}
-      </Campo>
-
-      <Campo
-        nome="email"
-        rotulo="E-mail"
-        erro={estado.erros.email}
-        dica="Usado apenas para identificar a sua candidatura."
-      >
-        {(controle) => (
-          <Input
-            {...controle}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            defaultValue={estado.valores.email}
-          />
-        )}
-      </Campo>
 
       <fieldset
         className="grid gap-3"
@@ -96,7 +92,9 @@ export default function FormularioDeCandidatura({ vagaId }: { vagaId: string }) 
       </fieldset>
 
       <div>
-        <BotaoDeEnviar pendente={pendente}>Enviar candidatura</BotaoDeEnviar>
+        <BotaoDeEnviar enviando="Enviando…" pendente={pendente}>
+          Enviar candidatura
+        </BotaoDeEnviar>
       </div>
     </form>
   );
