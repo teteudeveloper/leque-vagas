@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-O Leque de Vagas é uma plataforma de oportunidades em tecnologia para pessoas em transição de carreira. A experiência principal é: abrir o catálogo, filtrar rapidamente, entender uma vaga e candidatar-se sem criar conta.
+O Leque de Vagas é uma plataforma de oportunidades em tecnologia para pessoas em transição de carreira. A experiência principal é: abrir o catálogo, filtrar rapidamente, entender uma vaga e candidatar-se com uma conta de candidata. Empresas publicam e cuidam das próprias vagas no /painel. Login com Auth.js (conferido pela API em POST /sessoes); regras de quem pode o quê em `lib/permissoes.ts`, conferidas em toda Server Action.
 
 O projeto acompanha o curso Introdução ao Next.js, mas o código é autoral. A referência das aulas está em:
 

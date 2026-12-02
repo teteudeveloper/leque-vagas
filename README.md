@@ -1,260 +1,124 @@
-# Leque de Vagas
+# Leque de Vagas · equipe `leque-vagas`
 
-Plataforma web acadêmica para descoberta de oportunidades em tecnologia, com foco em pessoas em transição de carreira e no início da jornada profissional.
+Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está migrando de
+carreira filtra as que aceitam iniciante e se candidata ali mesmo, com a própria conta.
+Projeto do curso Introdução ao Next.js (NickDev, 2026.2).
 
-O projeto apresenta vagas com informações objetivas sobre área, senioridade, localidade e abertura para iniciantes. A candidatura acontece diretamente na página da vaga, sem exigir a criação de uma conta.
+- **No ar:** https://leque-vagas.vercel.app (a Vercel publica sozinha a cada push na `main`)
+- **Os dados:** a API do Leque de Vagas, no endereço da equipe **`leque-vagas`**:
+  `https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-vagas`.
+  A documentação está em https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/docs
 
-## Visão geral
+## A equipe
 
-O Leque de Vagas foi desenvolvido como entrega prática da disciplina de desenvolvimento web e acompanha os conceitos trabalhados no curso de Introdução ao Next.js. A aplicação separa apresentação, regras de negócio, validação e comunicação com dados remotos.
+| Pessoa                | Frente                   | O que carrega                                                   |
+| --------------------- | ------------------------ | --------------------------------------------------------------- |
+| Matheus Ramalho       | 1 · Vaga                 | publicar, editar, arquivar, desarquivar e apagar a vaga         |
+| Caio Graciano Nobrega | 2 · Empresa              | a página e o perfil da empresa, o painel da empresa             |
+| João Victor Andrade   | 3 · Pessoa e candidatura | entrar, cadastro, sair, candidatura, apagar a conta             |
+| Rodolfo Santiago      | 4 · Busca e números      | o mural, os filtros na URL, os números, desistir da candidatura |
 
-O frontend consome exclusivamente a API disponibilizada pelo curso:
+## Rodar na sua máquina
 
-```text
-https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-vagas
-```
-
-Não existe banco de dados, Prisma, Docker ou API local neste repositório. Toda leitura e mutação de dados passa pela camada `lib/api.ts`.
-
-## Funcionalidades
-
-- Página inicial com apresentação da proposta e vagas em destaque.
-- Catálogo de vagas atualizado pela API do curso.
-- Busca por cargo, empresa, área ou localidade.
-- Filtros por área, senioridade, formato de trabalho e abertura para iniciantes.
-- Página de detalhes de cada vaga.
-- Exibição de requisitos, descrição, empresa e vagas relacionadas.
-- Candidatura sem cadastro, com validação dos dados enviados.
-- Contagem de candidaturas registrada pela API.
-- Perfil público das empresas.
-- Edição dos dados de uma empresa.
-- Publicação de novas vagas.
-- Arquivamento de vagas publicadas pelo site.
-- Páginas institucionais de apresentação, termos e privacidade.
-- Estados de carregamento, erro, sucesso e conteúdo vazio.
-- Layout responsivo para dispositivos móveis, tablets e desktops.
-- Acessibilidade com foco visível, navegação por teclado, labels, `aria-live` e link para pular ao conteúdo.
-
-## Tecnologias
-
-- [Next.js 16](https://nextjs.org/) com App Router.
-- [React 19](https://react.dev/).
-- TypeScript em modo strict.
-- [Tailwind CSS 4](https://tailwindcss.com/).
-- Componentes no padrão [shadcn/ui](https://ui.shadcn.com/).
-- Lucide React para ícones.
-- Zod para validação de dados.
-- Server Components por padrão.
-- Server Actions para operações de formulário.
-- ESLint e Prettier para qualidade e padronização.
-
-## Requisitos
-
-- Node.js `20.9` ou superior.
-- npm `10` ou superior recomendado.
-- Acesso à internet para consultar a API remota do curso.
-
-Verifique as versões instaladas:
+Precisa do Node 20.9 ou mais novo.
 
 ```bash
-node --version
-npm --version
-```
-
-## Instalação
-
-Clone o repositório e entre na pasta do projeto:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd leque-vagas
-```
-
-Instale as dependências:
-
-```bash
-npm install
-```
-
-Inicie o ambiente de desenvolvimento:
-
-```bash
+npm ci
+cp .env.example .env.local   # e preencha o AUTH_SECRET
 npm run dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000).
+Gere o `AUTH_SECRET` com
+`node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+Ele não vai para o Git (o `.gitignore` segura todo `.env*`, menos o `.env.example`, que não tem
+segredo); na Vercel, fica em Settings → Environment Variables.
 
-O endereço usado nos metadados, sitemap e robots pode ser configurado opcionalmente:
+Para entrar, use as contas de exemplo da API (senha `leque1234`):
+`ana@exemplo.com` e `bruno@exemplo.com` publicam pela Aurora Tech e pela Nuvem Rosa;
+`carla@exemplo.com` é candidata. Ou crie uma conta em `/cadastro` — ela nasce candidata.
 
-```bash
-NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run dev
-```
+Antes de cada PR: `npm run lint`, `npm run typecheck` e `npm run build`, todos sem erro.
 
-Em produção, a aplicação pode usar `NEXT_PUBLIC_SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL` ou `VERCEL_URL` para montar o endereço público.
-
-## Scripts disponíveis
-
-| Comando                | Finalidade                                          |
-| ---------------------- | --------------------------------------------------- |
-| `npm run dev`          | Inicia o servidor de desenvolvimento com Turbopack. |
-| `npm run build`        | Gera a build otimizada de produção.                 |
-| `npm run start`        | Inicia a aplicação a partir da build.               |
-| `npm run lint`         | Executa o ESLint.                                   |
-| `npm run typecheck`    | Gera os tipos de rota e verifica o TypeScript.      |
-| `npm run format`       | Formata os arquivos com Prettier.                   |
-| `npm run format:check` | Confere se os arquivos estão formatados.            |
-
-Antes de entregar ou abrir um pull request, execute:
-
-```bash
-npm run format:check
-npm run lint
-npm run typecheck
-npm run build
-```
-
-## Arquitetura
+## Como o projeto está organizado
 
 ```text
-app/
-├── (institucional)/       Termos, privacidade e layout institucional
-├── empresas/[slug]/       Perfil e edição de empresas
-├── vagas/                 Catálogo, publicação e detalhes de vagas
-├── error.tsx              Tratamento global de erro
-├── not-found.tsx          Página para recursos inexistentes
-└── layout.tsx             Shell global da aplicação
-
-components/
-├── compartilhados/        Navegação, estados e cabeçalhos reutilizáveis
-├── formularios/           Campos, avisos, envio e estado de formulários
-├── inicio/                Componentes exclusivos da página inicial
-├── layout/                Cabeçalho, links de menu e rodapé
-├── ui/                    Primitivos visuais reutilizáveis
-└── vagas/                 Cards, filtros, descrições e candidatura
-
-lib/
-├── api.ts                 Única fachada de comunicação com a API remota
-├── acoes.ts               Ações compartilhadas
-├── constantes.ts          Áreas, senioridades, navegação e equipe
-├── esquemas.ts            Schemas de validação com Zod
-├── formulario.ts          Tipos e utilitários de formulários
-├── tipos.ts               Contratos TypeScript
-└── texto.ts               Funções de tratamento de textos
+auth.ts             Auth.js: o login é conferido pela API (POST /sessoes)
+proxy.ts            a primeira tranca: sem sessão, /painel e as telas de edição vão para /entrar
+lib/api.ts          o ÚNICO arquivo que conversa com a API (ler com cache e etiqueta, gravar)
+lib/sessao.ts       usuarioAtual(): o crachá diz o id, a API diz o resto
+lib/permissoes.ts   as regras de quem pode o quê, num arquivo só
+lib/esquemas.ts     os esquemas Zod de cada formulário
+app/**/acoes.ts     as Server Actions: quem chama → regra → Zod → API → updateTag
+app/painel/         a área de cada pessoa (empresa ou candidata)
+components/         layout, formulários, vagas e primitivos de UI (Tailwind)
 ```
 
-### Decisões de arquitetura
+Nenhuma página chama `fetch`, banco ou Prisma: tudo passa pelo `lib/api.ts`. O Prisma e o banco
+local das aulas 06 a 10 saíram do projeto.
 
-- As páginas usam Server Components por padrão.
-- Componentes Client são usados somente quando há estado, evento ou API do navegador.
-- A camada `lib/api.ts` centraliza `fetch`, normalização de respostas, cache e tratamento de erros.
-- Páginas e componentes não importam JSON, Prisma ou `fetch` diretamente.
-- Formulários utilizam Server Actions e validam os dados com Zod antes da chamada externa.
-- Componentes em `components/ui` são genéricos e não conhecem regras específicas de vagas ou empresas.
-- Dados do catálogo não possuem fallback local: se a API estiver indisponível, a aplicação exibe o estado de erro correspondente.
+## As regras de negócio
 
-## API consumida
+As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A tela usa para
+decidir o que mostrar; a Server Action usa a mesma função para decidir se faz. A API não tem
+login: se a ação não conferir, a regra não existe.
 
-A camada de integração está em [`lib/api.ts`](./lib/api.ts). Entre os recursos utilizados estão:
+- Só a conta de empresa publica, e sempre pela empresa dela (a empresa vem da sessão, não do formulário).
+- Só quem publicou edita, arquiva, desarquiva e apaga a vaga. Vaga sem dono ninguém mexe.
+- Só quem fala por uma empresa edita o perfil dela.
+- Só candidata se candidata, e o nome e o e-mail vêm da conta, não de um campo.
+- Só a candidata desiste da candidatura dela.
+- A conta criada em `/cadastro` é sempre candidata: o papel não vem do formulário.
+- Apagar a conta apaga só a de quem está na sessão; quem publicou vaga precisa apagar as vagas
+  antes (a API responde 409 e a mensagem aparece na tela).
 
-```text
-GET    /vagas
-GET    /vagas/{id}
-GET    /empresas
-GET    /empresas/{slug}
-GET    /vagas/{id}/candidaturas
-POST   /vagas
-PATCH  /vagas/{id}
-POST   /vagas/{id}/candidaturas
-PUT    /empresas/{slug}
-```
+Testamos cada uma tentando burlar: trocando o `id` escondido do Arquivar pelo de uma vaga de outra
+empresa no DevTools, enfiando `empresaSlug` no formulário de publicar e `papel=empresa` no de
+cadastro, e mandando a candidatura com uma conta de empresa. A ação recusa e a API não muda.
 
-As respostas diretas e respostas envelopadas em `data` são normalizadas pela aplicação. Erros HTTP de validação, conflito, recurso inexistente e indisponibilidade do servidor são tratados pela mesma camada.
+## Decisões
 
-## Fluxos principais
+1. **As regras moram na Server Action, e não só na tela.** Esconder um botão não impede ninguém
+   de mandar o formulário pelo DevTools, e a API aceita gravação de quem souber o endereço. Por
+   isso toda ação começa perguntando `usuarioAtual()` e chamando a função do `lib/permissoes.ts`
+   antes de gravar. Descartamos confiar no `proxy.ts` sozinho: ele só sabe _se_ alguém entrou,
+   não _o que_ essa pessoa pode fazer.
+2. **A ação não confia no id que vem do navegador.** No editar e no apagar, o id vai preso com
+   `.bind` (não há campo para trocar); no arquivar, ele vai num campo escondido, trocável. Nos
+   dois casos a ação busca a vaga na API e compara o `autorId` com quem está na sessão. A mesma
+   tranca protege os dois jeitos.
+3. **Um `FormularioDeVaga` só, para publicar e para editar.** Os campos são os mesmos; o que muda
+   é a ação e o que já vem preenchido. Com dois formulários, uma regra nova de campo teria de ser
+   lembrada duas vezes.
+4. **PUT no editar, PATCH no arquivar.** O formulário de editar mostra a vaga inteira e manda a
+   vaga inteira; arquivar muda um campo só (`arquivada`).
+5. **Os filtros do mural ficam na URL (`?busca=&area=&senioridade=&iniciante=true`), e não num
+   `useState`.** O link copiado abre filtrado, o voltar do navegador funciona e quem filtra (sem
+   diferenciar acento) é a API. O preço é o `/vagas` ser dinâmico; as páginas de vaga e de
+   empresa continuam pré-geradas.
+6. **Os números vêm do `GET /numeros`, com a etiqueta `"vagas"`.** A API conta; o site não baixa
+   todas as vagas só para somar. Como a etiqueta é a mesma das vagas, publicar ou arquivar muda
+   os números na hora (`updateTag("vagas")`).
+7. **A senha é conferida pela API, e o site nunca guarda senha nem hash.** No cookie do Auth.js
+   vai só o id; nome, papel e empresa são perguntados à API a cada pedido, então uma conta apagada
+   perde o acesso na hora.
+8. **O cabeçalho pergunta a sessão pelo navegador.** Se o layout lesse a sessão no servidor, o
+   site inteiro viraria dinâmico. O link "Entrar / Minha área" é só conveniência; a segurança
+   está nas ações.
+9. **Recusa da API é conversa; queda é exceção.** 4xx (campo inválido, e-mail repetido,
+   candidatura duplicada) volta para o formulário, embaixo do campo; 5xx vai para o `error.tsx`
+   com o "Tentar novamente". Todo formulário mostra "…ando" enquanto espera.
 
-### Buscar uma vaga
+## O que quebrou no caminho
 
-1. A pessoa acessa `/vagas`.
-2. O servidor consulta o catálogo remoto.
-3. O componente de filtros aplica busca e filtros no cliente.
-4. A pessoa abre `/vagas/[id]` para consultar os detalhes.
+- **A área "Qualidade" não existia na API.** O `<select>` oferecia "Qualidade", mas as vagas da
+  API usam "QA", e o filtro nunca achava nada. Trocamos a lista em `lib/constantes.ts`, que é a
+  mesma do Zod e do formulário.
+- **O `.gitignore` escondia o `.env.example`.** A regra `.env*` pegava também o arquivo de
+  exemplo, e quem clonava não sabia que precisava do `AUTH_SECRET`. Acrescentamos
+  `!.env.example`.
 
-### Candidatar-se
+## O que ficou de fora
 
-1. A pessoa preenche o formulário na página da vaga.
-2. A Server Action valida os campos com Zod.
-3. A aplicação envia a candidatura para a API do curso.
-4. O resultado é apresentado no próprio formulário, sem redirecionamento obrigatório.
-
-### Publicar uma vaga
-
-1. A empresa acessa `/vagas/nova`.
-2. O formulário coleta empresa, área, senioridade, formato, descrição e indicação para iniciantes.
-3. Os dados são validados antes do envio.
-4. A API recebe a nova vaga e a aplicação revalida as páginas afetadas.
-
-## Acessibilidade e responsividade
-
-O projeto utiliza uma abordagem mobile-first e contempla:
-
-- navegação por teclado;
-- foco visível;
-- link de acessibilidade para pular ao conteúdo;
-- labels associados aos campos;
-- mensagens anunciadas por `role="alert"` ou `role="status"`;
-- contagem de resultados com `aria-live`;
-- contraste e estados de interação definidos para o tema escuro;
-- grids adaptáveis para diferentes larguras de viewport.
-
-## Organização para desenvolvimento em equipe
-
-Crie uma branch específica para cada tarefa:
-
-```bash
-git switch main
-git pull origin main
-git switch -c feat/nome-da-tarefa
-```
-
-Use nomes de branch objetivos:
-
-```text
-feat/filtros-de-vagas
-fix/erro-candidatura
-refactor/componentes-de-layout
-docs/readme-do-projeto
-```
-
-Padrão recomendado para commits:
-
-```text
-feat: add vacancy filters
-fix: handle remote api errors
-refactor: organize shared layout components
-docs: add project setup guide
-```
-
-Antes de abrir um pull request:
-
-```bash
-npm run format:check
-npm run lint
-npm run typecheck
-npm run build
-git status
-```
-
-Não faça `git push --force` na branch `main`. Alterações devem passar por revisão e integração controlada.
-
-## Equipe
-
-- Matheus Ramalho
-- Caio Graciano Nobrega
-- Rodolfo Santiago
-- João Victor Andrade
-
-## Contexto acadêmico
-
-Projeto desenvolvido como atividade acadêmica prática, aplicando conceitos de Next.js, React, TypeScript, componentização, Server Components, Server Actions, validação, consumo de API, responsividade e acessibilidade.
-
-As informações de vagas e empresas apresentadas pela plataforma pertencem ao catálogo disponibilizado pela API do curso e devem ser consideradas parte do ambiente acadêmico da disciplina.
+- Cadastro de conta de empresa pelo site: as contas de empresa são as da API. Abrir isso pelo
+  formulário deixaria qualquer pessoa escolher o próprio papel, que é exatamente o que a regra
+  do cadastro impede.
