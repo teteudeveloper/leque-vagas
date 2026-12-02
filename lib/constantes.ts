@@ -7,7 +7,7 @@ export const AREAS = [
   "Full-stack",
   "Mobile",
   "Dados",
-  "Qualidade",
+  "QA",
   "Design",
   "Produto",
 ] as const;
