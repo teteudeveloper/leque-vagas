@@ -1,13 +1,16 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { buscarEmpresa, guardarEmpresa } from "@/lib/api";
-import { comErros, falhaAoSalvar } from "@/lib/acoes";
+import { updateTag } from "next/cache";
+import { comErros, recusa, sucesso } from "@/lib/acoes";
+import { guardarEmpresa } from "@/lib/api";
 import { EsquemaDaEmpresa } from "@/lib/esquemas";
 import { camposDe, porCampo, valoresDe } from "@/lib/formulario";
+import { podeEditarEmpresa } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao";
 import type { Estado } from "@/lib/tipos";
 
-// O slug chega "pré-preenchido" pelo .bind() no formulário, não pelo FormData.
+/* O slug chega preso pelo .bind() da página: diz QUAL empresa. Só a sessão
+   diz QUEM está pedindo. As duas perguntas, aqui. */
 export async function salvarEmpresa(
   slug: string,
   _estadoAnterior: Estado,
@@ -15,28 +18,24 @@ export async function salvarEmpresa(
 ): Promise<Estado> {
   const valores = valoresDe(dados);
 
+  const quem = await usuarioAtual();
+  if (!podeEditarEmpresa(quem, slug)) {
+    return recusa("Só quem fala por esta empresa pode editar o perfil.", valores);
+  }
+
   const analise = EsquemaDaEmpresa.safeParse(camposDe(dados));
   if (!analise.success) {
     return comErros(porCampo(analise.error), valores, "Confira os campos destacados.");
   }
 
-  try {
-    // Só empresas que já existem (no catálogo ou no banco) podem ser editadas.
-    if (!(await buscarEmpresa(slug))) {
-      return comErros({}, valores, "Essa empresa não está cadastrada.");
-    }
-    await guardarEmpresa({ slug, ...analise.data });
-  } catch (erro) {
-    return falhaAoSalvar("salvar empresa", erro, valores);
-  }
+  const gravou = await guardarEmpresa(slug, analise.data);
+  if (!gravou.ok) return comErros(gravou.erros, valores, gravou.mensagem);
 
-  // O nome da empresa aparece nas listas e nos detalhes das vagas também.
-  revalidatePath("/", "layout");
-
-  return {
-    ok: true,
-    erros: {},
-    valores: analise.data,
-    mensagem: "Perfil atualizado. As alterações já aparecem no perfil e nas vagas da empresa.",
-  };
+  // O nome da empresa aparece no perfil e também nos cards das vagas dela.
+  updateTag("empresas");
+  updateTag("vagas");
+  return sucesso(
+    "Perfil atualizado. As alterações já aparecem no perfil e nas vagas da empresa.",
+    analise.data,
+  );
 }
