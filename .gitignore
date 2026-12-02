@@ -9,8 +9,14 @@ out/
 # Vercel
 .vercel/
 
-# variáveis de ambiente locais
+# variáveis de ambiente locais: nenhum segredo vai para o Git.
+# Só o .env.example, que não tem segredo nenhum, é versionado.
 .env*
+!.env.example
+
+# o banco local das aulas 06 a 10 saiu; um .db esquecido no disco continua fora do Git
+*.db
+*.db-journal
 
 # arquivos do sistema
 .DS_Store
