@@ -37,7 +37,7 @@ export default function Rodape() {
           </div>
           <p className="mt-4 leading-relaxed text-slate-400">
             Vagas de tecnologia para quem está começando, com requisitos claros e candidatura
-            simples, sem cadastro.
+            simples.
           </p>
         </div>
         {COLUNAS.map((coluna) => (

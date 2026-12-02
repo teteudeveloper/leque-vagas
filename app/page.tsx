@@ -44,7 +44,7 @@ export default function Inicio() {
             {[
               "Requisitos escritos sem enrolação",
               "Vagas que sinalizam quando aceitam iniciantes",
-              "Candidatura rápida, sem criar conta",
+              "Candidatura rápida com a sua conta de candidata",
             ].map((item) => (
               <li key={item} className="flex gap-3 py-4 text-sm leading-relaxed text-slate-300">
                 <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-coral-500" />{" "}

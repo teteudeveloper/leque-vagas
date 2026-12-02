@@ -20,14 +20,15 @@ export default function Privacidade() {
 
       <h2>1. Navegação</h2>
       <p>
-        Navegar pela plataforma não exige cadastro. Não usamos cookies de publicidade nem
-        ferramentas de rastreamento de terceiros.
+        Navegar pela plataforma não exige cadastro. Para se candidatar ou publicar vagas é preciso
+        entrar com uma conta; o único cookie usado é o de sessão, que guarda apenas o identificador
+        da conta. Não usamos cookies de publicidade nem ferramentas de rastreamento de terceiros.
       </p>
 
       <h2>2. Dados coletados na candidatura</h2>
       <ul>
         <li>
-          <strong>Nome completo e e-mail</strong>, para identificar a candidatura;
+          <strong>Nome completo e e-mail da conta</strong>, para identificar a candidatura;
         </li>
         <li>
           <strong>Habilidades selecionadas</strong>, para registrar o perfil informado;
@@ -48,10 +49,12 @@ export default function Privacidade() {
 
       <h2>4. Armazenamento e exclusão</h2>
       <p>
-        As informações ficam em banco de dados de acesso restrito à equipe do projeto e podem ser
-        apagadas a qualquer momento, já que se trata de um ambiente acadêmico. A plataforma ainda
-        não tem um canal de atendimento próprio: para pedir a exclusão antecipada dos seus dados,
-        fale com um dos integrantes da equipe listados na página{" "}
+        As informações ficam na API do curso e podem ser apagadas a qualquer momento, já que se
+        trata de um ambiente acadêmico. Você pode desistir de uma candidatura ou apagar a sua conta
+        (e, com ela, todas as suas candidaturas) pela sua área. A senha nunca é guardada pelo site:
+        quem a confere é a API, que armazena apenas um hash. A plataforma ainda não tem um canal de
+        atendimento próprio: para pedir a exclusão antecipada dos seus dados, fale com um dos
+        integrantes da equipe listados na página{" "}
         <Link className="font-semibold text-violet-300 hover:text-violet-200" href="/sobre">
           Sobre
         </Link>

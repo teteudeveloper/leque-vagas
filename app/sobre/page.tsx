@@ -28,9 +28,9 @@ export default function Sobre() {
           </p>
           <p>
             Para quem procura, cada vaga informa área, senioridade, formato de trabalho e se aceita
-            iniciantes, e a candidatura é feita na própria página, sem cadastro. Para quem contrata,
-            um formato de anúncio padronizado, com os mesmos campos obrigatórios para todas as
-            empresas, o que torna as vagas comparáveis entre si.
+            iniciantes, e a candidatura é feita na própria página, com uma conta de candidata criada
+            em segundos. Para quem contrata, um formato de anúncio padronizado, com os mesmos campos
+            obrigatórios para todas as empresas, o que torna as vagas comparáveis entre si.
           </p>
         </div>
       </div>

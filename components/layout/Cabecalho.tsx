@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import MenuDaConta from "@/components/layout/MenuDaConta";
 import MenuLink from "@/components/layout/MenuLink";
 import { NAVEGACAO } from "@/lib/constantes";
 
@@ -30,6 +31,7 @@ export default function Cabecalho() {
               {item.rotulo}
             </MenuLink>
           ))}
+          <MenuDaConta />
         </nav>
       </div>
     </header>

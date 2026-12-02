@@ -13,6 +13,6 @@ function urlDoSite(): string {
 export const SITE = {
   nome: "Leque de Vagas",
   descricao:
-    "Vagas de tecnologia para pessoas em transição de carreira, com requisitos claros, formato de trabalho informado e candidatura simples, sem cadastro.",
+    "Vagas de tecnologia para pessoas em transição de carreira, com requisitos claros, formato de trabalho informado e candidatura simples para quem está começando.",
   url: urlDoSite(),
 } as const;

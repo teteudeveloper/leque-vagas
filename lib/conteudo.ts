@@ -10,7 +10,7 @@ export const PRINCIPIOS = [
   {
     titulo: "Candidatura em uma etapa",
     texto:
-      "Nome, e-mail e as habilidades que você já pratica. Sem cadastro, sem senha e sem formulários de várias etapas.",
+      "Crie a conta uma vez e, em cada vaga, marque só as habilidades que já pratica. Nome e e-mail vêm da sua conta, sem formulários de várias etapas.",
   },
   {
     titulo: "Empresa sempre visível",
@@ -32,6 +32,6 @@ export const PASSOS = [
   {
     titulo: "Candidate-se",
     texto:
-      "Envie seus dados pela própria página da vaga. A confirmação é exibida assim que o envio é concluído.",
+      "Entre com a sua conta de candidata e envie pela própria página da vaga. Acompanhe ou desista na sua área.",
   },
 ] as const;
