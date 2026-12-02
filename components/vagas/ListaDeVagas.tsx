@@ -1,19 +1,14 @@
-"use client";
-
 import Link from "next/link";
 import CardDeVaga from "@/components/vagas/CardDeVaga";
-import type { VagaListada } from "@/lib/tipos";
+import type { Vaga } from "@/lib/tipos";
 
 export default function ListaDeVagas({
   vagas,
   detalhe,
-  gerenciavel,
   vazio = "Não há vagas abertas no momento.",
 }: {
-  vagas: VagaListada[];
+  vagas: Vaga[];
   detalhe?: "empresa" | "local";
-  // false esconde o botão de arquivar (ex.: vitrine da página inicial).
-  gerenciavel?: boolean;
   vazio?: string;
 }) {
   if (!vagas.length) {
@@ -22,9 +17,9 @@ export default function ListaDeVagas({
         <p>{vazio}</p>
         <Link
           className="mt-3 inline-block font-semibold text-violet-300 hover:text-violet-200"
-          href="/vagas/nova"
+          href="/vagas"
         >
-          Publicar uma vaga
+          Ver todas as vagas
         </Link>
       </div>
     );
@@ -33,7 +28,7 @@ export default function ListaDeVagas({
   return (
     <ul className="m-0 list-none p-0">
       {vagas.map((vaga) => (
-        <CardDeVaga key={vaga.id} vaga={vaga} detalhe={detalhe} gerenciavel={gerenciavel} />
+        <CardDeVaga key={vaga.id} vaga={vaga} detalhe={detalhe} />
       ))}
     </ul>
   );

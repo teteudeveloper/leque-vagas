@@ -1,10 +1,12 @@
-import { listarVagas } from "@/lib/api";
+import { buscarNumeros } from "@/lib/api";
 import { plural } from "@/lib/texto";
 
 // Busca sozinho, dentro do próprio <Suspense>, para não segurar o título da página.
+// Quem conta é a API (GET /numeros), com a etiqueta "vagas".
 export default async function NumerosDoCatalogo() {
-  const vagas = await listarVagas();
-  const iniciantes = vagas.filter((vaga) => vaga.aceitaIniciante).length;
+  const numeros = await buscarNumeros();
+  const total = numeros?.total ?? 0;
+  const iniciantes = numeros?.aceitamIniciante ?? 0;
 
   return (
     <div className="border-l-2 border-coral-500 pl-4 sm:min-w-56">
@@ -12,7 +14,7 @@ export default async function NumerosDoCatalogo() {
         Catálogo ao vivo
       </span>
       <strong className="mt-1 block text-sm text-slate-200">
-        {plural(vagas.length, "vaga", "vagas")} ·{" "}
+        {plural(total, "vaga aberta", "vagas abertas")} ·{" "}
         {iniciantes === 1 ? "1 aceita" : `${iniciantes} aceitam`} iniciantes
       </strong>
     </div>

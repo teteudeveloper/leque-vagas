@@ -1,84 +1,95 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import CardDeVaga from "@/components/vagas/CardDeVaga";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { AREAS, SENIORIDADES } from "@/lib/constantes";
-import type { VagaListada } from "@/lib/tipos";
+import { urlDosFiltros } from "@/lib/filtros";
+import type { FiltrosDoMural } from "@/lib/tipos";
+import { cn } from "@/lib/utils";
 
-const formatos = ["Remoto", "Híbrido", "Presencial"] as const;
+/* Os filtros não guardam nada só para si: cada mudança vira a URL, e o
+   servidor busca na API com os mesmos filtros. É um <form method="get">: sem
+   JavaScript ele continua funcionando, recarregando a página. */
+export default function FiltrosDeVagas({
+  filtros,
+  children,
+}: {
+  filtros: FiltrosDoMural;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const [pendente, iniciarTransicao] = useTransition();
 
-export default function FiltrosDeVagas({ vagas }: { vagas: VagaListada[] }) {
-  const [busca, setBusca] = useState("");
-  const [area, setArea] = useState("");
-  const [senioridade, setSenioridade] = useState("");
-  const [formato, setFormato] = useState("");
-  const [aceitaIniciante, setAceitaIniciante] = useState(false);
-
-  const filtradas = useMemo(() => {
-    const termo = busca.trim().toLocaleLowerCase("pt-BR");
-    return vagas.filter((vaga) => {
-      const correspondeBusca =
-        !termo ||
-        [vaga.titulo, vaga.empresa, vaga.area, vaga.local].some((valor) =>
-          valor.toLocaleLowerCase("pt-BR").includes(termo),
-        );
-      const correspondeFormato =
-        !formato ||
-        vaga.local.toLocaleLowerCase("pt-BR").startsWith(formato.toLocaleLowerCase("pt-BR"));
-      return (
-        correspondeBusca &&
-        (!area || vaga.area === area) &&
-        (!senioridade || vaga.senioridade === senioridade) &&
-        correspondeFormato &&
-        (!aceitaIniciante || vaga.aceitaIniciante)
-      );
-    });
-  }, [aceitaIniciante, area, busca, formato, senioridade, vagas]);
-
-  const temFiltro = Boolean(busca || area || senioridade || formato || aceitaIniciante);
-  function limpar() {
-    setBusca("");
-    setArea("");
-    setSenioridade("");
-    setFormato("");
-    setAceitaIniciante(false);
+  // O campo de busca começa igual à URL e volta a ela quando a URL muda por
+  // fora (o "Limpar", o voltar do navegador). Ajuste durante o render, sem efeito.
+  const chave = urlDosFiltros(filtros);
+  const [chaveAnterior, setChaveAnterior] = useState(chave);
+  const [busca, setBusca] = useState(filtros.busca ?? "");
+  if (chave !== chaveAnterior) {
+    setChaveAnterior(chave);
+    setBusca(filtros.busca ?? "");
   }
+
+  function aplicar(novos: FiltrosDoMural) {
+    iniciarTransicao(() => router.replace(urlDosFiltros(novos), { scroll: false }));
+  }
+
+  function aoEnviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    aplicar({ ...filtros, busca: busca.trim() || undefined });
+  }
+
+  const temFiltro = Boolean(
+    filtros.busca || filtros.area || filtros.senioridade || filtros.iniciante,
+  );
 
   return (
     <div className="grid gap-6">
-      <div
-        className="rounded-lg border border-slate-800 bg-ink-900 p-4 text-white shadow-xl shadow-black/20 sm:p-6"
+      <form
+        method="get"
+        action="/vagas"
         role="search"
         aria-label="Filtrar vagas"
+        onSubmit={aoEnviar}
+        className="rounded-lg border border-slate-800 bg-ink-900 p-4 text-white shadow-xl shadow-black/20 sm:p-6"
       >
         <div className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-100">
           <SlidersHorizontal aria-hidden="true" className="size-4 text-coral-500" />
           Encontre uma vaga que combine com você
         </div>
-        <div className="grid gap-3 lg:grid-cols-[minmax(220px,2fr)_repeat(3,minmax(130px,1fr))]">
-          <label className="relative">
-            <span className="sr-only">Buscar vagas</span>
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400"
-            />
-            <Input
-              className="border-slate-700 bg-ink-800 pl-9 text-white placeholder:text-slate-400 focus-visible:bg-ink-700"
-              value={busca}
-              onChange={(event) => setBusca(event.target.value)}
-              placeholder="Cargo, empresa ou área"
-            />
-          </label>
+        <div className="grid gap-3 lg:grid-cols-[minmax(220px,2fr)_repeat(2,minmax(150px,1fr))]">
+          <div className="flex gap-2">
+            <label className="relative flex-1">
+              <span className="sr-only">Buscar por cargo ou empresa</span>
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400"
+              />
+              <Input
+                type="search"
+                name="busca"
+                className="border-slate-700 bg-ink-800 pl-9 text-white placeholder:text-slate-400 focus-visible:bg-ink-700"
+                value={busca}
+                maxLength={80}
+                onChange={(evento) => setBusca(evento.target.value)}
+                placeholder="Cargo ou empresa"
+              />
+            </label>
+            <Button type="submit" variant="secondary">
+              Buscar
+            </Button>
+          </div>
           <label>
             <span className="sr-only">Filtrar por área</span>
             <Select
+              name="area"
               className="border-slate-700 bg-ink-800 text-white"
-              value={area}
-              onChange={(event) => setArea(event.target.value)}
+              value={filtros.area ?? ""}
+              onChange={(evento) => aplicar({ ...filtros, area: evento.target.value || undefined })}
             >
               <option value="">Todas as áreas</option>
               {AREAS.map((item) => (
@@ -91,27 +102,15 @@ export default function FiltrosDeVagas({ vagas }: { vagas: VagaListada[] }) {
           <label>
             <span className="sr-only">Filtrar por senioridade</span>
             <Select
+              name="senioridade"
               className="border-slate-700 bg-ink-800 text-white"
-              value={senioridade}
-              onChange={(event) => setSenioridade(event.target.value)}
+              value={filtros.senioridade ?? ""}
+              onChange={(evento) =>
+                aplicar({ ...filtros, senioridade: evento.target.value || undefined })
+              }
             >
               <option value="">Todas as senioridades</option>
               {SENIORIDADES.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <label>
-            <span className="sr-only">Filtrar por formato</span>
-            <Select
-              className="border-slate-700 bg-ink-800 text-white"
-              value={formato}
-              onChange={(event) => setFormato(event.target.value)}
-            >
-              <option value="">Todos os formatos</option>
-              {formatos.map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>
@@ -124,40 +123,29 @@ export default function FiltrosDeVagas({ vagas }: { vagas: VagaListada[] }) {
             <input
               className="size-4 accent-violet-600"
               type="checkbox"
-              checked={aceitaIniciante}
-              onChange={(event) => setAceitaIniciante(event.target.checked)}
+              name="iniciante"
+              value="true"
+              checked={Boolean(filtros.iniciante)}
+              onChange={(evento) =>
+                aplicar({ ...filtros, iniciante: evento.target.checked || undefined })
+              }
             />
-            Aceita iniciantes
+            Só as que aceitam iniciantes
           </label>
           {temFiltro && (
-            <Button type="button" variant="ghost" size="sm" onClick={limpar}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => aplicar({})}>
               <RotateCcw aria-hidden="true" className="mr-2 size-4" />
               Limpar filtros
             </Button>
           )}
         </div>
+      </form>
+      <div
+        aria-busy={pendente}
+        className={cn("transition-opacity", pendente && "pointer-events-none opacity-60")}
+      >
+        {children}
       </div>
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm font-medium text-slate-500" aria-live="polite">
-          {filtradas.length} {filtradas.length === 1 ? "vaga encontrada" : "vagas encontradas"}
-        </p>
-      </div>
-      <ul className="m-0 list-none p-0">
-        {filtradas.map((vaga) => (
-          <CardDeVaga key={vaga.id} vaga={vaga} />
-        ))}
-      </ul>
-      {!filtradas.length && (
-        <div className="rounded-3xl border border-dashed border-slate-700 bg-ink-900 px-6 py-12 text-center">
-          <p className="font-semibold text-slate-100">Nenhuma vaga combina com esses filtros.</p>
-          <p className="mt-1 text-sm text-slate-400">
-            Tente remover um filtro ou buscar por outro termo.
-          </p>
-          <Button className="mt-4" variant="secondary" onClick={limpar}>
-            Ver todas as vagas
-          </Button>
-        </div>
-      )}
     </div>
   );
 }

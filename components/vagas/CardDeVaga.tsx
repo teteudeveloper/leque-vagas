@@ -1,37 +1,39 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import BotaoArquivar from "@/components/vagas/BotaoArquivar";
-import type { VagaListada } from "@/lib/tipos";
+import type { Vaga } from "@/lib/tipos";
 
-// Uma linha da lista de vagas. O "detalhe" decide o que aparece embaixo do
-// título: na lista geral, a empresa; na página da empresa, o local.
+/* Uma linha da lista de vagas. O "detalhe" decide o que aparece embaixo do
+   título: na lista geral, a empresa; na página da empresa, o local.
+   Não há botão de arquivar aqui: o mural é igual para todo mundo, e os botões
+   de quem publicou moram no /painel. */
 export default function CardDeVaga({
   vaga,
   detalhe = "empresa",
-  gerenciavel = true,
 }: {
-  vaga: VagaListada;
+  vaga: Vaga;
   detalhe?: "empresa" | "local";
-  gerenciavel?: boolean;
 }) {
   const subtitulo =
     detalhe === "empresa"
-      ? `${vaga.empresa} · ${vaga.area} · ${vaga.local}`
+      ? `${vaga.empresa} · ${vaga.area} · ${vaga.senioridade} · ${vaga.local}`
       : `${vaga.area} · ${vaga.senioridade} · ${vaga.local}`;
 
   return (
-    <li className="group/card mb-3 flex items-center gap-3 rounded-lg border border-slate-800 bg-ink-900 px-4 shadow-sm transition-all hover:border-violet-500/60 hover:bg-ink-800 hover:shadow-lg hover:shadow-black/20 sm:px-5">
+    <li className="group/card mb-3 rounded-lg border border-slate-800 bg-ink-900 px-4 shadow-sm transition-all hover:border-violet-500/60 hover:bg-ink-800 hover:shadow-lg hover:shadow-black/20 sm:px-5">
       <Link
-        className="group flex min-w-0 flex-1 items-center justify-between gap-5 py-5"
+        className="group flex min-w-0 items-center justify-between gap-5 py-5"
         href={`/vagas/${vaga.id}`}
       >
         <span className="min-w-0">
-          <strong className="block font-bold text-slate-100 group-hover:text-violet-300">
+          <strong className="block font-bold break-words text-slate-100 group-hover:text-violet-300">
             {vaga.titulo}
           </strong>
           <small className="block text-sm text-slate-400">{subtitulo}</small>
+          {vaga.aceitaIniciante && (
+            <span className="mt-2 inline-block rounded-full border border-emerald-500/30 bg-emerald-950/60 px-2.5 py-0.5 text-xs font-bold text-emerald-200 sm:hidden">
+              Aceita iniciantes
+            </span>
+          )}
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {vaga.aceitaIniciante && (
@@ -45,7 +47,6 @@ export default function CardDeVaga({
           />
         </span>
       </Link>
-      {gerenciavel && vaga.origem === "site" && <BotaoArquivar id={vaga.id} titulo={vaga.titulo} />}
     </li>
   );
 }

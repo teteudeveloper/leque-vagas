@@ -1,23 +1,25 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { listarEmpresas, listarVagas } from "@/lib/api";
+import { buscarNumeros, listarEmpresas } from "@/lib/api";
 
-// Números calculados a partir dos dados reais da plataforma, nunca fixos no texto.
+// Números contados pela API (GET /numeros), nunca fixos no texto nem somados
+// aqui: nenhuma vaga atravessa a rede só para virar um total.
 export default async function NumerosDaPlataforma() {
-  const [vagas, empresas] = await Promise.all([listarVagas(), listarEmpresas()]);
-  const iniciantes = vagas.filter((vaga) => vaga.aceitaIniciante).length;
-  const areas = new Set(vagas.map((vaga) => vaga.area)).size;
+  const [numeros, empresas] = await Promise.all([buscarNumeros(), listarEmpresas()]);
+  const total = numeros?.total ?? 0;
+  const iniciantes = numeros?.aceitamIniciante ?? 0;
+  const areas = Object.keys(numeros?.porArea ?? {}).length;
 
   return (
     <Grade
       itens={[
-        { valor: vagas.length, rotulo: vagas.length === 1 ? "vaga aberta" : "vagas abertas" },
+        { valor: total, rotulo: total === 1 ? "vaga aberta" : "vagas abertas" },
         {
           valor: iniciantes,
           rotulo: iniciantes === 1 ? "aceita iniciantes" : "aceitam iniciantes",
         },
         {
           valor: empresas.length,
-          rotulo: empresas.length === 1 ? "empresa contratando" : "empresas contratando",
+          rotulo: empresas.length === 1 ? "empresa cadastrada" : "empresas cadastradas",
         },
         { valor: areas, rotulo: areas === 1 ? "área de atuação" : "áreas de atuação" },
       ]}

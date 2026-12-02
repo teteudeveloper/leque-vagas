@@ -8,8 +8,8 @@ const LIMITE = 4;
 // A espera é de verdade: o await da busca mora aqui dentro, e é por isso que o
 // <Suspense> da página de detalhe consegue cercar este componente.
 export default async function VagasParecidas({ area, id }: { area: string; id: string }) {
-  const vagas = await listarVagas();
-  const parecidas = vagas.filter((vaga) => vaga.area === area && vaga.id !== id).slice(0, LIMITE);
+  const vagas = await listarVagas({ area });
+  const parecidas = vagas.filter((vaga) => vaga.id !== id).slice(0, LIMITE);
 
   return (
     <Card className="h-max">
