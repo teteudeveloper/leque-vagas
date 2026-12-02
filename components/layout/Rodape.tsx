@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { EQUIPE } from "@/lib/constantes";
 
 const COLUNAS = [
   {
@@ -57,9 +56,7 @@ export default function Rodape() {
       </div>
       <div className="border-t border-slate-800">
         <p className="mx-auto w-[min(1120px,calc(100%-2.5rem))] py-5 text-xs leading-relaxed text-slate-500">
-          © {new Date().getFullYear()} Leque de Vagas · Projeto acadêmico desenvolvido por{" "}
-          {EQUIPE.slice(0, -1).join(", ")} e {EQUIPE.at(-1)}. Vagas e empresas do catálogo são
-          fictícias.
+          © {new Date().getFullYear()} Leque de Vagas
         </p>
       </div>
     </footer>
